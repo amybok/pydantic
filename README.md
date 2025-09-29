@@ -15,11 +15,11 @@ One ACE can be represented as a textual "specification" like this:
 A:f:milton.m@wehi.edu.au:raxtTnNcy
 ```
 
-You can find more information about NFSv4 ACLs in the manual pages. HTML copies of these have been included in the `man/` directory.
+You can find more information about NFSv4 ACLs in the manual pages. HTML copies of these have been included in the [`man/`](man) directory.
 
 In this task you will work with Pydantic models to validate and process NFSv4 ACLs.
-The initial code is located in `src/nfsv4_acl/__init__.py`.
-You may use anything from the Python standard library or from the existing dependencies defined in `pyproject.toml` in these tasks.
+The initial code is located in [`src/nfsv4_acl/__init__.py`](src/nfsv4_acl/__init__.py).
+You may use anything from the Python standard library or from the existing dependencies defined in [`pyproject.toml`](pyproject.toml) in these tasks.
 
 ## Task - Enumerations
 

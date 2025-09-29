@@ -36,13 +36,13 @@ You are allowed to use AI, but you still need to be able to answer questions abo
 ## Task - Enumerations
 
 NFSv4 ACLs have a number of types such as permissions that are limited to a small number of options (read, write, append etc).
-For each of these, create a Python `enum`, documenting each class appropriately.
+For each of these, create a Python `Enum`, documenting each class appropriately.
 
 ## Task - Validation
 
 `AccessControlEntry` is a Pydantic class that represents a single ACE.
 However, all of its fields are defined as `str`.
-Using your understanding of ACEs, your new `enum` classes, and using [standard Python types](https://docs.pydantic.dev/latest/api/standard_library_types/), define more accurate types for this class.
+Using your understanding of ACEs, your new `Enum` classes, and using [standard Python types](https://docs.pydantic.dev/latest/api/standard_library_types/), define more accurate types for this class.
 
 ## Task - Conversion
 

@@ -1,0 +1,15 @@
+[project]
+name = "nfsv4-acl"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.11.9",
+    "pytest>=8.4.2",
+]
+
+[project.scripts]
+nfsv4-acl = "nfsv4_acl:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

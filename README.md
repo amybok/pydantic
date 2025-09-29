@@ -1,0 +1,58 @@
+# NFSv4 ACLs
+
+## Introduction
+
+Access control lists, or ACLs for short are a mechanism for controlling permissions.
+In the context of files, an ACL defines who can access which files, and what they can do with those files.
+
+One type of ACL is used by the NFSv4 filesystem.
+This extends the standard linux permissions model, which cannot control access as precisely.
+For example, NFSv4 ACLs can enforce that users are allowed to create new files in a certain directory, but not delete them.
+
+Under this system, the ACL is made up of one or more access control entries (ACEs).
+One ACE can be represented as a textual "specification" like this:
+```
+A:f:milton.m@wehi.edu.au:raxtTnNcy
+```
+
+You can find more information about NFSv4 ACLs in the manual pages. HTML copies of these have been included in the `man/` directory.
+
+In this task you will work with Pydantic models to validate and process NFSv4 ACLs.
+The initial code is located in `src/nfsv4_acl/__init__.py`.
+You may use anything from the Python standard library or from the existing dependencies defined in `pyproject.toml` in these tasks.
+
+## Task - Enumerations
+
+NFSv4 ACLs have a number of types such as permissions that are limited to a small number of options (read, write, append etc).
+For each of these, create a Python `enum`, documenting each class appropriately.
+
+## Task - Validation
+
+`AccessControlEntry` is a Pydantic class that represents a single ACE.
+However, all of its fields are defined as `str`.
+Using your understanding of ACEs, your new `enum` classes, and using [standard Python types](https://docs.pydantic.dev/latest/api/standard_library_types/), define more accurate types for this class.
+
+## Task - Conversion
+
+In the `AccessControlEntry` we have defined `from_spec` and `to_spec`.
+Implement these methods by replacing the `...` with your own code.
+
+## Task  - Tests
+
+Using the `pytest` or `unittest`, write at least one test for your `from_spec` and `to_spec` methods.
+They should verify that the conversion between the string format and the `AccessControlEntry` class was performed correctly.
+
+## Task - List
+
+Write a new Pydantic model (a class) called `AccessControlList`, which describes an entire ACL.
+Define its fields accordingly, and document the class.
+
+## Task - Access
+
+Write an `apply` method for `AccessControlList` which takes a file path and replaces the existing ACL with the ACL described by the current class instance.
+
+## Task - Access
+
+Write a new method on `AccessControlList` called `access`.
+This should take a username and an operation type, and return `True` if the user would be allowed to perform that operation on a file with this ACL.
+Write at least one test for your method.

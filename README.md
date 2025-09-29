@@ -15,7 +15,12 @@ One ACE can be represented as a textual "specification" like this:
 A:f:milton.m@wehi.edu.au:raxtTnNcy
 ```
 
-You can find more information about NFSv4 ACLs in the manual pages. HTML copies of these have been included in the [`man/`](man) directory.
+You can find more information about NFSv4 ACLs in the following manual pages:
+- [`nfs4_acl`](https://linux.die.net/man/5/nfs4_acl)
+- [`nfs4_getfacl`](https://linux.die.net/man/1/nfs4_getfacl)
+- [`nfs4_setfacl`](https://linux.die.net/man/1/nfs4_setfacl)
+
+If you have any difficulty accessing these pages, HTML copies of these have been included in the [`man/`](man) directory.
 
 In this task you will work with Pydantic models to validate and process NFSv4 ACLs.
 The initial code is located in [`src/nfsv4_acl/__init__.py`](src/nfsv4_acl/__init__.py).

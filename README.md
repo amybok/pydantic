@@ -27,7 +27,7 @@ The initial code is located in [`src/nfsv4_acl/__init__.py`](src/nfsv4_acl/__ini
 
 ## Task Requirements
 
-Complete as many of the following tasks as you can.
+Start by privately forking this repository into your own GitHub account, then complete as many of the following tasks as you can.
 
 You may use anything from the Python standard library or from the existing dependencies defined in [`pyproject.toml`](pyproject.toml) in these tasks.
 

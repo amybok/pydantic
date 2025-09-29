@@ -19,7 +19,19 @@ You can find more information about NFSv4 ACLs in the manual pages. HTML copies 
 
 In this task you will work with Pydantic models to validate and process NFSv4 ACLs.
 The initial code is located in [`src/nfsv4_acl/__init__.py`](src/nfsv4_acl/__init__.py).
+
+## Task Requirements
+
+Complete as many of the following tasks as you can.
+
 You may use anything from the Python standard library or from the existing dependencies defined in [`pyproject.toml`](pyproject.toml) in these tasks.
+
+**Please use `git`, and commit once for each task at least**.
+At make sure your changes are pushed to GitHub, as this is where we will assess your work.
+
+If you are given an interview, we will ask you for more detail about your implementation.
+
+You are allowed to use AI, but you still need to be able to answer questions about the design and your decisions, along with how you used AI.
 
 ## Task - Enumerations
 

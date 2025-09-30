@@ -75,7 +75,7 @@ Write at least one test for your method.
 
 Write an `apply` method for `AccessControlList` which takes a file path and replaces the existing ACL with the ACL described by the current class instance.
 
-### Option Extension
+### Optional Extension
 
 Write one or more tests for your `apply` method.
 You will have to think about how to handle the fact that the NFSv4 ACL tools are likely not installed on your computer, nor will they be compatible with your filesystem.

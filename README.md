@@ -32,11 +32,12 @@ Start by privately forking this repository into your own GitHub account, then co
 You may use anything from the Python standard library or from the existing dependencies defined in [`pyproject.toml`](pyproject.toml) in these tasks.
 
 **Please use `git`, and commit once for each task at least**.
-At make sure your changes are pushed to GitHub, as this is where we will assess your work.
+Make sure your changes are pushed to GitHub, as this is where we will assess your work.
 
 If you are given an interview, we will ask you for more detail about your implementation.
 
 You are allowed to use AI, but you still need to be able to answer questions about the design and your decisions, along with how you used AI.
+Additionally, if you do, you must add an acknowledgement section to the end of the readme, explaining how you used AI, the benefits of it, and any issues you faced in using it.
 
 ## Task - Enumerations
 

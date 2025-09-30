@@ -57,7 +57,7 @@ Implement these methods by replacing the `...` with your own code.
 
 ## Task  - Tests
 
-Using the `pytest` or `unittest`, write at least one test for your `from_spec` and `to_spec` methods.
+Using the `pytest` or `unittest`, write at least one test for your `from_spec` and `to_spec` methods within [`tests/test_spec.py`](tests/test_spec.py).
 They should verify that the conversion between the string format and the `AccessControlEntry` class was performed correctly.
 
 ## Task - List
@@ -69,7 +69,7 @@ Define its fields accordingly, and document the class.
 
 Write a new method on `AccessControlList` called `access`.
 This should take a username and an operation type, and return `True` if the user would be allowed to perform that operation on a file with this ACL.
-Write at least one test for your method.
+Write at least one test for your method, and put it in [`tests/test_access.py`](tests/test_access.py).
 
 ## Task - Apply
 
@@ -77,5 +77,5 @@ Write an `apply` method for `AccessControlList` which takes a file path and repl
 
 ### Optional Extension
 
-Write one or more tests for your `apply` method.
+Write one or more tests for your `apply` method inside [`tests/test_apply.py`](tests/test_apply.py).
 You will have to think about how to handle the fact that the NFSv4 ACL tools are likely not installed on your computer, nor will they be compatible with your filesystem.

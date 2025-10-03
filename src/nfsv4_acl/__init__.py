@@ -1,6 +1,17 @@
 from pathlib import Path
 from pydantic import BaseModel
 from typing import Self
+from enum import Enum, IntEnum
+
+
+class types(Enum):
+    """
+    Types of Access Control Entry
+    """
+    A = "allow"
+    D = "deny"
+    U = "audit"
+    L = "alarm"
 
 
 class AccessControlEntry(BaseModel):
@@ -26,3 +37,6 @@ class AccessControlEntry(BaseModel):
         Converts the AccessControlEntry instance back into a spec string.
         """
         ...
+
+
+print(types.A.value)

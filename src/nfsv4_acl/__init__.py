@@ -174,13 +174,12 @@ print(AccessControlEntry.to_spec(test))
 print(AccessControlEntry.to_spec(AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d])))
 
 class AccessControlList(BaseModel):
-    accessControlEntries = Optional[list[AccessControlEntry]] = None
+    accessControlEntries: Optional[list[AccessControlEntry]]
     
-    @classmethod
     def access(self, username, operation) -> bool:
         for ace in self.accessControlEntries:
-            if ace["id"] == username:
-                for perm in ace["perms"]:
+            if ace.id == username:
+                for perm in ace.perms:
                     if operation == perm.name:
                         return True
                 
@@ -190,3 +189,9 @@ class AccessControlList(BaseModel):
     @classmethod
     def apply(path):
         pass
+
+test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d]),AccessControlEntry(id="milton.m@wehi.edu.au", types=Types.A, flags=[Flag.f], perms=[Permission.r, Permission.a, Permission.x, Permission.t, Permission.T, Permission.n, Permission.N, Permission.c, Permission.y])])
+
+
+
+print(test_list.access("milton.m@wehi.edu.au", "r"))

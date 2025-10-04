@@ -1,7 +1,8 @@
 from pathlib import Path
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator, model_validator
 from typing import Self
 from enum import Enum, IntEnum
+from typing import Optional
 
 
 class Types(Enum):
@@ -41,21 +42,11 @@ class _administrative_flags(Enum):
     """
     Administrative ACE flags - can be used in Audit and Alarm ACEs
     """
-    s = "successful-access"
-    f = "failed-access"
+    S = "successful-access"
+    F = "failed-access"
 
-class Flags:
-    """
-    ACE flags
-    """
-    g = "group"
-    """Group flag - can be used in any ACE, indicates that principal represents a group instead of a user."""
-    
-    i = _inheritance_flags 
-    
-    a = _administrative_flags
 
-class Permision(Enum):
+class Permission(Enum):
     r = "read-data"
     w = "write-data"
     a = "append-data"
@@ -70,7 +61,46 @@ class Permision(Enum):
     C = "write-ACL"
     o = "write-owner"
     y = "synchronize"
+
+class ParsedFlags(BaseModel):
+    """
+    Structured representation of ACE flags
+    """
+    is_group: bool = False
+    inheritance: Optional[list[_inheritance_flags]] = None
+    administrative: Optional[list[_administrative_flags]] = None
     
+    @classmethod
+    def from_string(cls, flags_str: str) -> "ParsedFlags":
+        """Parse a flags string like 'gdi' into structured format"""
+        is_group = 'g' in flags_str
+        
+        inheritance = []
+        for flag in _inheritance_flags:
+            if flag.name in flags_str:
+                inheritance.append(flag)
+        
+        administrative = []
+        for flag in _administrative_flags:
+            if flag.name in flags_str:
+                administrative.append(flag)
+        
+        return cls(
+            is_group=is_group,
+            inheritance=inheritance if inheritance else None,
+            administrative=administrative if administrative else None
+        )
+        
+    def to_string(self) -> str:
+        """Convert back to flags string format"""
+        result = ""
+        if self.is_group:
+            result += "g"
+        if self.inheritance:
+            result += "".join(flag.name for flag in self.inheritance)
+        if self.administrative:
+            result += "".join(flag.name for flag in self.administrative)
+        return result
 
 class AccessControlEntry(BaseModel):
     """
@@ -79,9 +109,30 @@ class AccessControlEntry(BaseModel):
 
     tag: str
     id: str
-    perms: str
-    type: str
+    perms: Permission
+    types: Types
     flags: str
+    flags_parsed: Optional[ParsedFlags] = None
+    
+    # Validate all flags characters in flags string
+    @field_validator('flags')
+    @classmethod
+    def validate_flags(cls, v: str) -> str:
+        # Validate the raw string
+        valid_chars = {'g', 'd', 'f', 'i', 'n', 's'}
+        for char in v:
+            if char not in valid_chars:
+                raise ValueError(f"Invalid flag character: {char}")
+        return v
+    
+    
+    @model_validator(mode='after')
+    def parse_flags(self) -> 'AccessControlEntry':
+        """Automatically parse flags after model creation"""
+        if self.flags:
+            self.flags_parsed = ParsedFlags.from_string(self.flags)
+        return self
+    
 
     @classmethod
     def from_spec(cls, spec: str) -> Self:
@@ -96,5 +147,11 @@ class AccessControlEntry(BaseModel):
         """
         ...
 
+try:
+    ace_test = AccessControlEntry(tag="stuff", id="stuff", perms=Permission.r, types=Types.A, flags="gfi")
+    print(ace_test)
 
-print(types.__doc__)
+except Exception as e:
+    print(e)
+
+#print(ParsedFlags.from_string("gfi"))

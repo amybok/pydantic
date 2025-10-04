@@ -172,3 +172,21 @@ print(test)
 print(AccessControlEntry.to_spec(test))
 
 print(AccessControlEntry.to_spec(AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d])))
+
+class AccessControlList(BaseModel):
+    accessControlEntries = Optional[list[AccessControlEntry]] = None
+    
+    @classmethod
+    def access(self, username, operation) -> bool:
+        for ace in self.accessControlEntries:
+            if ace["id"] == username:
+                for perm in ace["perms"]:
+                    if operation == perm.name:
+                        return True
+                
+                return False
+        return False
+    
+    @classmethod
+    def apply(path):
+        pass

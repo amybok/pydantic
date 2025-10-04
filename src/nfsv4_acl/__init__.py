@@ -141,22 +141,28 @@ class AccessControlEntry(BaseModel):
         """
         Converts the AccessControlEntry instance back into a spec string.
         """
+        
+        # Get ACE type from getting enum name 
         type_char = self.types.name
         
+        # Check if the principal is a special principal type or username
         if self.id in PrincipalType:
             principal = self.id.value
         
         else:
             principal = self.id
         
+        # Get flags characters and form a flags string
         flags_str = ""
         for flag in self.flags:
             flags_str += flag.name
             
+        # Get permissions characters and form a permissions string
         perms_str = ""
         for perm in self.perms:
             perms_str += perm.name
         
+        # Return ace spec as a string
         return type_char+":"+flags_str+":"+principal+":"+perms_str
 
 # try:
@@ -165,13 +171,6 @@ class AccessControlEntry(BaseModel):
 
 # except Exception as e:
 #     print(e)
-
-test = AccessControlEntry.from_spec("A:gfi:user:raxtTnNcy")
-
-print(test)
-print(AccessControlEntry.to_spec(test))
-
-print(AccessControlEntry.to_spec(AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d])))
 
 class AccessControlList(BaseModel):
     accessControlEntries: Optional[list[AccessControlEntry]]

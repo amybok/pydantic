@@ -166,8 +166,9 @@ class AccessControlEntry(BaseModel):
 # except Exception as e:
 #     print(e)
 
-test = AccessControlEntry.from_spec("A:gfi:user:rwatTnNcCy")
+test = AccessControlEntry.from_spec("A:gfi:user:raxtTnNcy")
 
+print(test)
 print(AccessControlEntry.to_spec(test))
 
 print(AccessControlEntry.to_spec(AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d])))

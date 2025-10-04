@@ -45,23 +45,6 @@ class _administrative_flags(Enum):
     S = "successful-access"
     F = "failed-access"
 
-
-class Permission(Enum):
-    r = "read-data"
-    w = "write-data"
-    a = "append-data"
-    x = "execute"
-    d = "delete"
-    D = "delete-child"
-    t = "read-attributes"
-    T = "write-attributes"
-    n = "read-named-attributes"
-    N = "write-named-attributes"
-    c = "read-ACL"
-    C = "write-ACL"
-    o = "write-owner"
-    y = "synchronize"
-
 class ParsedFlags(BaseModel):
     """
     Structured representation of ACE flags
@@ -101,6 +84,44 @@ class ParsedFlags(BaseModel):
         if self.administrative:
             result += "".join(flag.name for flag in self.administrative)
         return result
+    
+class Permission(Enum):
+    r = "read-data"
+    w = "write-data"
+    a = "append-data"
+    x = "execute"
+    d = "delete"
+    D = "delete-child"
+    t = "read-attributes"
+    T = "write-attributes"
+    n = "read-named-attributes"
+    N = "write-named-attributes"
+    c = "read-ACL"
+    C = "write-ACL"
+    o = "write-owner"
+    y = "synchronize"
+    
+class ParsedPermissions(BaseModel):
+    """
+    Structured representation of permissions
+    """
+    permissions: list[Permission]
+    
+    @classmethod
+    def from_string(cls, perms_str: str) -> "ParsedPermissions":
+        """Parse a permission string like 'rwx' into structured format"""
+        perms = []
+        for char in perms_str:
+            try:
+                perms.append(Permission[char])
+            except KeyError:
+                raise ValueError(f"Invalid permission character: {char}")
+        return cls(permissions=perms)
+    
+    def to_string(self) -> str:
+        """Convert back to permission string format"""
+        return "".join(perm.name for perm in self.permissions)
+    
 
 class AccessControlEntry(BaseModel):
     """
@@ -109,7 +130,8 @@ class AccessControlEntry(BaseModel):
 
     tag: str
     id: str
-    perms: Permission
+    #perms: str
+    perms: list[Permission]
     types: Types
     flags: str
     flags_parsed: Optional[ParsedFlags] = None
@@ -133,6 +155,16 @@ class AccessControlEntry(BaseModel):
             self.flags_parsed = ParsedFlags.from_string(self.flags)
         return self
     
+    
+    # @field_validator('perms')
+    # @classmethod
+    # def validate_perms(cls, v: str) -> str:
+    #     # Validate the raw string
+    #     valid_chars = {}
+    #     for char in v:
+    #         if char not in valid_chars:
+    #             raise ValueError(f"Invalid permission character: {char}")
+    #     return v
 
     @classmethod
     def from_spec(cls, spec: str) -> Self:
@@ -148,7 +180,7 @@ class AccessControlEntry(BaseModel):
         ...
 
 try:
-    ace_test = AccessControlEntry(tag="stuff", id="stuff", perms=Permission.r, types=Types.A, flags="gfi")
+    ace_test = AccessControlEntry(tag="stuff", id="stuff", perms=[Permission.r, Permission.x], types=Types.A, flags="g")
     print(ace_test)
 
 except Exception as e:

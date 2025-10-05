@@ -110,6 +110,7 @@ class AccessControlEntry(BaseModel):
     Access Control Entry (ACE) representation for NFSv4 ACLs.
     """
 
+    # Fields following specified format in https://linux.die.net/man/5/nfs4_acl
     id: Union[str | PrincipalType]
     perms: list[Permission]
     types: Types
@@ -124,6 +125,13 @@ class AccessControlEntry(BaseModel):
             
         return self
 
+    # Ensure that successful-access and failed-access used only with Audit and Alarm ACL types
+    @model_validator(mode='after')
+    def validate_administrative_flag(self):
+        if Flag.S in self.flags or Flag.F in self.flags:
+            if self.types not in [Types.L, Types.U]:
+                raise ValueError(f"{Flag.S.value} and {Flag.F.value} flags used only with Audit and Alarm ACL types")
+        return self
 
     @classmethod
     def from_spec(cls, spec: str) -> Self:
@@ -228,4 +236,4 @@ test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=Princi
 #print(test_list.access("milton.m@wehi.edu.au", "r"))
 
 # print("test apply")
-test_list.apply(acl_file="mock_acl.txt")
+#test_list.apply(acl_file="mock_acl.txt")

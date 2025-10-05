@@ -1,6 +1,10 @@
 from src.nfsv4_acl import *
 
 def test_apply(mocker):
+    """
+    Test applying current ACL into an exisiting file
+    """
+    
     test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d]),AccessControlEntry(id="milton.m@wehi.edu.au", types=Types.A, flags=[Flag.f], perms=[Permission.r, Permission.a, Permission.x, Permission.t, Permission.T, Permission.n, Permission.N, Permission.c, Permission.y])])
     
     # Mocking file and patch path and io operations

@@ -1,4 +1,5 @@
 from src.nfsv4_acl import *
+import pytest
 
 def test_from_spec_correct():
     spec = "A:f:milton.m@wehi.edu.au:raxtTnNcy"
@@ -15,4 +16,30 @@ def test_from_spec_roundtrip():
     test = AccessControlEntry.from_spec(spec) 
     assert spec == AccessControlEntry.to_spec(test)
 
-#print(AccessControlEntry.to_spec(AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d])))
+def test_owner_principal():
+    """Test OWNER@ special principal"""
+    spec = "A::OWNER@:rwx"
+    ace = AccessControlEntry.from_spec(spec)
+    assert ace.id == PrincipalType.o
+
+def test_group_principal():
+    """Test GROUP@ special principal"""
+    spec = "A:g:GROUP@:rx"
+    ace = AccessControlEntry.from_spec(spec)
+    assert ace.id == PrincipalType.g
+
+def test_invalid_ace_format_too_few_fields():
+    """Test error on malformed ACE with too few fields"""
+    spec = "A::OWNER@"  # Missing permissions
+    with pytest.raises(ValueError, match="too many values to unpack|not enough values to unpack"):
+        AccessControlEntry.from_spec(spec)
+        
+def test_admin_flag_valid():
+    """Test administrative flag valid"""
+    ace = AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.U, flags=[Flag.g, Flag.f, Flag.F])
+    assert ace.types == Types.U and Flag.F in ace.flags
+
+def test_admin_flag_invalid():
+    """Test administrative flag invalid"""
+    with pytest.raises(ValueError):
+        ace = AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.f, Flag.S])

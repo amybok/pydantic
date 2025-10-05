@@ -191,7 +191,6 @@ class AccessControlList(BaseModel):
         Check if a user is allowed to perform an operation on a file with the current ACL
         """
         
-        
         for ace in self.accessControlEntries:
             
             # Check if username or principal type exists in ACL
@@ -200,7 +199,10 @@ class AccessControlList(BaseModel):
                 # Check if permission is granted for operation
                 for perm in ace.perms:
                     if operation == perm.name:
-                        return True
+                        if ace.types != Types.D:
+                            return True
+                        else:
+                            return False
                 
                 return False
         return False

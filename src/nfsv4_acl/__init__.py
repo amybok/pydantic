@@ -217,7 +217,6 @@ class AccessControlList(BaseModel):
             raise FileNotFoundError(f"File not found: {acl_file}")
         
         temp_list = []
-        #print(self.accessControlEntries)
         
         # Write each ACE to spec
         for ace in self.accessControlEntries:
@@ -230,5 +229,3 @@ class AccessControlList(BaseModel):
             
         file.close()
         
-
-test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d]),AccessControlEntry(id="milton.m@wehi.edu.au", types=Types.A, flags=[Flag.f], perms=[Permission.r, Permission.a, Permission.x, Permission.t, Permission.T, Permission.n, Permission.N, Permission.c, Permission.y])])

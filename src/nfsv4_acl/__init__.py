@@ -3,7 +3,6 @@ from pydantic import BaseModel, field_validator, model_validator
 from typing import Self
 from enum import Enum, IntEnum
 from typing import Optional, Union
-import os
 
 
 class Types(Enum):
@@ -218,6 +217,7 @@ class AccessControlList(BaseModel):
             raise FileNotFoundError(f"File not found: {acl_file}")
         
         temp_list = []
+        #print(self.accessControlEntries)
         
         # Write each ACE to spec
         for ace in self.accessControlEntries:
@@ -226,14 +226,9 @@ class AccessControlList(BaseModel):
         # Write ACL to file
         with p.open(mode="w") as file:
             file.write("\n".join(temp_list))
+            file.flush()
+            
         file.close()
         
 
 test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d]),AccessControlEntry(id="milton.m@wehi.edu.au", types=Types.A, flags=[Flag.f], perms=[Permission.r, Permission.a, Permission.x, Permission.t, Permission.T, Permission.n, Permission.N, Permission.c, Permission.y])])
-
-
-
-#print(test_list.access("milton.m@wehi.edu.au", "r"))
-
-# print("test apply")
-#test_list.apply(acl_file="mock_acl.txt")

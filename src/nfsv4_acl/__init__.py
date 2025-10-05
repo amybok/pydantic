@@ -179,8 +179,13 @@ class AccessControlList(BaseModel):
         Check if a user is allowed to perform an operation on a file with the current ACL
         """
         
+        
         for ace in self.accessControlEntries:
+            
+            # Check if username or principal type exists in ACL
             if ace.id == username:
+                
+                # Check if permission is granted for operation
                 for perm in ace.perms:
                     if operation == perm.name:
                         return True
@@ -205,11 +210,11 @@ class AccessControlList(BaseModel):
         for ace in self.accessControlEntries:
             temp_list.append(AccessControlEntry.to_spec(ace))
         
-        print("\n".join(temp_list))
+        # Write ACL to file
+        with p.open(mode="w") as file:
+            file.write("\n".join(temp_list))
+        file.close()
         
-        # with p.open() as file:
-        #     print(file.read())
-        pass
 
 test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d]),AccessControlEntry(id="milton.m@wehi.edu.au", types=Types.A, flags=[Flag.f], perms=[Permission.r, Permission.a, Permission.x, Permission.t, Permission.T, Permission.n, Permission.N, Permission.c, Permission.y])])
 
@@ -218,4 +223,4 @@ test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=Princi
 #print(test_list.access("milton.m@wehi.edu.au", "r"))
 
 # print("test apply")
-# test_list.apply(acl_file="mock_acl.txt")
+test_list.apply(acl_file="mock_acl.txt")

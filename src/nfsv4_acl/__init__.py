@@ -54,6 +54,7 @@ class ParsedFlags(BaseModel):
         
         flags_list = []
         
+        # For each flag character, check if it is a valid enum and append to list of flag enums
         for char in flags_str:
             try:
                 flags_list.append(Flag[char])
@@ -88,6 +89,8 @@ class ParsedPermissions(BaseModel):
     def from_string(cls, perms_str: str) -> "ParsedPermissions":
         """Parse a permission string like 'rwx' into structured format"""
         perms = []
+        
+        # For each permission character, check if it is a valid enum and append to list of permission enums
         for char in perms_str:
             try:
                 perms.append(Permission[char])
@@ -127,13 +130,15 @@ class AccessControlEntry(BaseModel):
         """
         Parses an ACE spec string into an AccessControlEntry instance.
         """
-        
+        # Split ACE fields from spec string
         type_char, flags_str, principal, perms_str = spec.split(":")
         
+        # Parse permissions and flags into enum list
         perms_list = ParsedPermissions.from_string(perms_str)
         
         flags_list = ParsedFlags.from_string(flags_str)
         
+        # Set principal to enum if a special principal type is used
         if principal in PrincipalType:
             principal = PrincipalType(principal)
         

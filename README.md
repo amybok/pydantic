@@ -1,5 +1,10 @@
 # NFSv4 ACLs
 
+## Acknowledgement
+I acknowledge the use of Claude [claude.ai] and Google AI Overview to help with the design decisions for class attributes, brainstorming/debugging of unit tests, and for understanding pydantic and pytest/pytest-mock  syntax and usage.
+Claude and Google AI Overview helped me understand the trade-off between different design choices for flag fields, corrected overlooked syntax issues, and implemented mocking of file system IO for the apply method unit test.
+Some of the issues I encountered while using AI to assist with coding were when the AI used context outside of the current code as it looked up NSFv4 tools, suggesting overcomplicated and overlapping code blocks. 
+
 ## Introduction
 
 Access control lists, or ACLs for short are a mechanism for controlling permissions.

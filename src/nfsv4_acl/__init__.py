@@ -63,6 +63,9 @@ class ParsedFlags(BaseModel):
         return flags_list
     
 class Permission(Enum):
+    """
+    Permissions the ACE is allowing. Permissions can be used in combonation with each other.
+    """
     r = "read-data"
     w = "write-data"
     a = "append-data"
@@ -99,6 +102,9 @@ class ParsedPermissions(BaseModel):
     
     
 class PrincipalType(Enum):
+    """
+    Special principals
+    """
     o = "OWNER@"
     g = "GROUP@"
     e = "EVERYONE@"
@@ -110,10 +116,10 @@ class AccessControlEntry(BaseModel):
     """
 
     # Fields following specified format in https://linux.die.net/man/5/nfs4_acl
-    id: Union[str | PrincipalType]
-    perms: list[Permission]
+    id: Union[str | PrincipalType] # id can be either username or special principal type
+    perms: list[Permission] # list of permissions granted
     types: Types
-    flags: Optional[list[Flag]] = None
+    flags: Optional[list[Flag]] = None # optional list of flags
     
     @model_validator(mode='after')
     # Ensure that GROUP@ principal always come with g flag
@@ -177,8 +183,10 @@ class AccessControlEntry(BaseModel):
         for perm in self.perms:
             perms_str += perm.name
         
+        spec = ":".join([type_char, flags_str, principal, perms_str])
+        
         # Return ace spec as a string
-        return type_char+":"+flags_str+":"+principal+":"+perms_str
+        return spec
 
 class AccessControlList(BaseModel):
     """

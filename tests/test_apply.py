@@ -1,5 +1,7 @@
 from src.nfsv4_acl import *
 
+# To run, cd back to root dir -> python3 -m pytest
+
 def test_apply(mocker):
     """
     Test applying current ACL into an exisiting file

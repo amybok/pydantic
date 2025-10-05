@@ -1,0 +1,7 @@
+A::OWNER@:rwatTnNcCy
+A::alice@nfsdomain.org:rxtncy
+A::bob@nfsdomain.org:rwadtTnNcCy
+A:g:GROUP@:rtncy
+D:g:GROUP@:waxTC
+A::EVERYONE@:rtncy
+D::EVERYONE@:waxTC

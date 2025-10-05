@@ -3,6 +3,7 @@ from pydantic import BaseModel, field_validator, model_validator
 from typing import Self
 from enum import Enum, IntEnum
 from typing import Optional, Union
+import os
 
 
 class Types(Enum):
@@ -53,11 +54,12 @@ class ParsedFlags(BaseModel):
         
         flags_list = []
         
-        for flag in Flag:
-            if flag.name in flags_str:
-                flags_list.append(flag)
-        
-        
+        for char in flags_str:
+            try:
+                flags_list.append(Flag[char])
+            except KeyError:
+                raise ValueError(f"Invalid flag character: {char}")
+                
         return flags_list
     
 class Permission(Enum):
@@ -111,6 +113,7 @@ class AccessControlEntry(BaseModel):
     flags: Optional[list[Flag]] = None
     
     @model_validator(mode='after')
+    # Ensure that GROUP@ principal always come with g flag
     def validate_group(self):
         if self.id == PrincipalType.g:
             if self.flags == None or Flag.g not in self.flags:
@@ -165,17 +168,17 @@ class AccessControlEntry(BaseModel):
         # Return ace spec as a string
         return type_char+":"+flags_str+":"+principal+":"+perms_str
 
-# try:
-#     ace_test = AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d])
-#     print(ace_test)
-
-# except Exception as e:
-#     print(e)
-
 class AccessControlList(BaseModel):
+    """
+    List of AccessControlEntries
+    """
     accessControlEntries: Optional[list[AccessControlEntry]]
     
     def access(self, username, operation) -> bool:
+        """
+        Check if a user is allowed to perform an operation on a file with the current ACL
+        """
+        
         for ace in self.accessControlEntries:
             if ace.id == username:
                 for perm in ace.perms:
@@ -185,12 +188,34 @@ class AccessControlList(BaseModel):
                 return False
         return False
     
-    @classmethod
-    def apply(path):
+    def apply(self, acl_file):
+        """
+        Take a file path and replaces the existing ACL with the ACL described by the current class instance
+        """
+        
+        p = Path(acl_file)
+        
+        # Validate file exists
+        if not p.exists():
+            raise FileNotFoundError(f"File not found: {acl_file}")
+        
+        temp_list = []
+        
+        # Write each ACE to spec
+        for ace in self.accessControlEntries:
+            temp_list.append(AccessControlEntry.to_spec(ace))
+        
+        print("\n".join(temp_list))
+        
+        # with p.open() as file:
+        #     print(file.read())
         pass
 
 test_list = AccessControlList(accessControlEntries=[AccessControlEntry(id=PrincipalType.g, perms=[Permission.r, Permission.x], types=Types.A, flags=[Flag.g, Flag.d]),AccessControlEntry(id="milton.m@wehi.edu.au", types=Types.A, flags=[Flag.f], perms=[Permission.r, Permission.a, Permission.x, Permission.t, Permission.T, Permission.n, Permission.N, Permission.c, Permission.y])])
 
 
 
-print(test_list.access("milton.m@wehi.edu.au", "r"))
+#print(test_list.access("milton.m@wehi.edu.au", "r"))
+
+# print("test apply")
+# test_list.apply(acl_file="mock_acl.txt")
